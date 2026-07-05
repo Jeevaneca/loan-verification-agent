@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Loan Verification Agent</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:800px;margin:0 auto;padding:40px;color:#1a1a1a;line-height:1.6}
+h1{color:#1e3a5f;border-bottom:3px solid #2563eb;padding-bottom:10px}
+h2{color:#2563eb;margin-top:30px}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #d1d5db;padding:10px 12px;text-align:left}
+th{background:#1e3a5f;color:#fff}
+tr:nth-child(even){background:#f3f4f6}
+.flow{background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:15px;font-family:monospace;font-size:14px;margin:15px 0}
+.output{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:15px;font-family:monospace;font-size:13px}
+.score-bar{display:flex;margin:10px 0}
+.score-bar div{padding:8px 15px;color:#fff;font-weight:600;font-size:13px}
+.low{background:#16a34a}.medium{background:#d97706}.high{background:#dc2626}
+.header{text-align:center;margin-bottom:30px}
+.header p{color:#64748b;font-size:14px}
+.badge{display:inline-block;background:#2563eb;color:#fff;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>🏦 Loan Verification Agent</h1>
+<p>AI-Powered Construction Loan Fraud Detection System</p>
+<span class="badge">Multi-Agent Architecture</span>
+</div>
+
+<h2>Problem Statement</h2>
+<p>Banks and NBFCs need to verify whether borrowers are genuinely using loan amounts for construction materials (cement, steel, bricks, sand, etc.) and whether the loan request is legitimate. Manual verification is slow, inconsistent, and prone to fraud.</p>
+
+<h2>Solution</h2>
+<p>A multi-agent AI system that automates loan verification by analyzing documents, vendors, construction progress, bank transactions, and fraud signals — then produces a risk score and final recommendation.</p>
+
+<h2>Workflow</h2>
+<div class="flow">
+Loan Application → Document Verification → Invoice Validation →<br>
+GST/Vendor Verification → Construction Progress Check →<br>
+Bank Statement Analysis → Fraud Detection → Risk Score →<br>
+<strong>APPROVE / REJECT / MANUAL REVIEW</strong>
+</div>
+
+<h2>System Architecture</h2>
+<div class="flow">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Customer Application<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+&nbsp;&nbsp;&nbsp;&nbsp;┌─── Risk Engine (Orchestrator) ───┐<br>
+&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
+&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp; Document Agent &nbsp;│&nbsp; Vendor Agent &nbsp;&nbsp;│<br>
+&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp; Construction Agent │ Bank Agent &nbsp;&nbsp;│<br>
+&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp; Fraud Detection Agent &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
+&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
+&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ Risk Score (0-100) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
+&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ Recommendation &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
+&nbsp;&nbsp;&nbsp;&nbsp;└───────────────────────────────────┘
+</div>
+
+<h2>Agents</h2>
+<table>
+<tr><th>Agent</th><th>Purpose</th></tr>
+<tr><td><strong>Document Agent</strong></td><td>Reads invoices (OCR), extracts material data, checks document authenticity</td></tr>
+<tr><td><strong>Vendor Agent</strong></td><td>Validates GST number, checks if vendor business is real and active</td></tr>
+<tr><td><strong>Construction Agent</strong></td><td>Verifies site photos match the claimed construction stage</td></tr>
+<tr><td><strong>Bank Agent</strong></td><td>Analyzes if loan funds were actually paid to material suppliers vs. cash withdrawals</td></tr>
+<tr><td><strong>Fraud Agent</strong></td><td>Detects duplicate invoices, fake GST, inflated pricing, multiple loans on same property</td></tr>
+<tr><td><strong>Risk Engine</strong></td><td>Combines all agent outputs into weighted risk score + final recommendation</td></tr>
+</table>
+
+<h2>Risk Scoring Model</h2>
+<table>
+<tr><th>Parameter</th><th>Weight</th></tr>
+<tr><td>Document Validation</td><td>25%</td></tr>
+<tr><td>Vendor Verification</td><td>20%</td></tr>
+<tr><td>Site Verification</td><td>30%</td></tr>
+<tr><td>Bank Transactions</td><td>20%</td></tr>
+<tr><td>Fraud Signals</td><td>5%</td></tr>
+</table>
+
+<div class="score-bar">
+<div class="low" style="flex:3">0-30: LOW RISK<br>Auto-Approve</div>
+<div class="medium" style="flex:3">31-60: MEDIUM<br>Manual Review</div>
+<div class="high" style="flex:4">61-100: HIGH RISK<br>Reject</div>
+</div>
+
+<h2>Fraud Detection Checks</h2>
+<table>
+<tr><th>Check</th><th>What It Catches</th></tr>
+<tr><td>Duplicate Invoices</td><td>Same invoice submitted across multiple loan applications</td></tr>
+<tr><td>Price Anomalies</td><td>Materials priced significantly above/below market rates</td></tr>
+<tr><td>Quantity Mismatch</td><td>₹20L loan but only ₹2L in material invoices</td></tr>
+<tr><td>Property Duplicates</td><td>Multiple loans taken on the same property</td></tr>
+<tr><td>Fake GST Numbers</td><td>Invalid format or inactive registrations</td></tr>
+<tr><td>High Cash Withdrawals</td><td>Loan funds withdrawn as cash instead of vendor payments</td></tr>
+</table>
+
+<h2>Sample Output</h2>
+<div class="output">
+{<br>
+&nbsp;&nbsp;"loan_id": "LN12345",<br>
+&nbsp;&nbsp;"customer": "Ramesh Kumar",<br>
+&nbsp;&nbsp;"requested_amount": 1000000,<br>
+&nbsp;&nbsp;"invoice_verification": "Passed",<br>
+&nbsp;&nbsp;"vendor_verification": "Passed",<br>
+&nbsp;&nbsp;"construction_progress": "70%",<br>
+&nbsp;&nbsp;"bank_usage_verification": "Passed",<br>
+&nbsp;&nbsp;"fraud_risk_score": 18,<br>
+&nbsp;&nbsp;"risk_level": "LOW",<br>
+&nbsp;&nbsp;"recommendation": "<strong>APPROVE</strong>"<br>
+}
+</div>
+
+<h2>Use Cases</h2>
+<table>
+<tr><th>Industry</th><th>Application</th></tr>
+<tr><td>Housing Finance Companies (HFCs)</td><td>Pre/post-disbursement verification</td></tr>
+<tr><td>NBFCs</td><td>Construction loan underwriting</td></tr>
+<tr><td>Banks</td><td>Home loan portfolio monitoring</td></tr>
+<tr><td>Insurance</td><td>Property valuation validation</td></tr>
+</table>
+
+<h2>Scalability</h2>
+<p>The multi-agent architecture allows each agent to operate independently and scale horizontally. New verification checks can be added as separate agents without modifying existing logic. The system can process hundreds of applications in parallel.</p>
+
+<p style="text-align:center;color:#64748b;margin-top:40px;font-size:12px">
+Built by Jeevaneca Padamata | 2026<br>
+To print as PDF: Open this file in browser → Ctrl+P → Save as PDF
+</p>
+</body>
+</html>
